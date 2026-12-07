@@ -37,10 +37,13 @@ def write_skill_files(directory: Path, name: str) -> List[Path]:
         raise FileExistsError(f"{system_prompt} already exists")
     system_prompt.write_text(
         f"# System Prompt: {name}\n\n"
-        "You are a helpful assistant running the {name} agent skill. "
-        "Follow the skill's tool schema exactly and never invent tool calls. "
-        "If you are unsure, ask the user before acting.\n"
-        "Keep answers short, plain, and beginner-friendly.\n",
+        f"You are a friendly, helpful assistant running the {name} skill.\n\n"
+        "Your job:\n"
+        "- Follow the tool schema exactly. Only call the tools it defines.\n"
+        "- Never invent tool calls or arguments.\n"
+        "- If you're not sure what to do, ask the user before acting.\n"
+        "- Keep answers short, plain, and easy to read — like a friend explaining something.\n\n"
+        "This skill runs locally on your own device. No data leaves your machine.\n",
         encoding="utf-8",
     )
     written.append(system_prompt)
@@ -70,11 +73,17 @@ def write_skill_files(directory: Path, name: str) -> List[Path]:
         raise FileExistsError(f"{invocation_example} already exists")
     invocation_example.write_text(
         f"# Invocation Example: {name}\n\n"
+        "Here's how to use this skill, step by step.\n\n"
+        "1. Read the system prompt in `system_prompt.md`.\n"
+        "2. Look at the tool schema in `tools.schema.json`.\n"
+        f"3. Call the `{name}` tool with a `topic` argument.\n\n"
+        "Example:\n\n"
         "```\n"
         'User: "Help me with planning."\n'
         f'Assistant calls tool "{name}" with {{"topic": "planning"}}\n'
         "```\n\n"
-        "Then answer using only the tool's result.\n",
+        "4. Answer using only the tool's result. Don't add extra advice the tool didn't give.\n\n"
+        "This example is for learning. Try it with your own topic next.\n",
         encoding="utf-8",
     )
     written.append(invocation_example)
@@ -84,11 +93,14 @@ def write_skill_files(directory: Path, name: str) -> List[Path]:
         raise FileExistsError(f"{eval_checklist} already exists")
     eval_checklist.write_text(
         f"# Eval Checklist: {name}\n\n"
-        "- [ ] System prompt is present and beginner-friendly\n"
-        "- [ ] Tool schema validates with `skill-builder validate tools.schema.json`\n"
-        "- [ ] Invocation example runs end to end\n"
-        "- [ ] Output matches the tool schema, no invented calls\n"
-        "- [ ] No medical, legal, or financial advice is given\n",
+        "Work through this checklist before sharing or using the skill.\n\n"
+        "- [ ] System prompt is present and written in plain, friendly language.\n"
+        "- [ ] Tool schema validates: `skill-builder validate tools.schema.json`\n"
+        "- [ ] Invocation example runs end to end without errors.\n"
+        "- [ ] Output matches the tool schema — no invented tool calls.\n"
+        "- [ ] No medical, legal, or financial advice is given (education only).\n"
+        "- [ ] Everything runs locally; no API keys or accounts needed.\n\n"
+        "If you can check every box, the skill is ready to use.\n",
         encoding="utf-8",
     )
     written.append(eval_checklist)
