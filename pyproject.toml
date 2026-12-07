@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skill-builder"
+version = "0.1.0"
+description = "Scaffolds local agent skills: system prompt, tool schema, invocation example, and eval checklist."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+license = { text = "MIT" }
+
+[project.scripts]
+skill-builder = "skill_builder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
